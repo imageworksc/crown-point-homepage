@@ -123,11 +123,16 @@
   font-family: var(--font-display); font-weight: 500; font-size: var(--text-sm); color: var(--brand-deep); }
 .sp-towns li::before { content: ""; width: .5rem; height: .5rem; background: var(--brass); flex: none; }
 .sp-local__main { display: flex; flex-direction: column; gap: var(--space-8); max-width: 46rem; }   /* title, then the copy beneath */
-.sp-local__media .p-media { aspect-ratio: 4 / 3; }
+/* the photo bleeds: full width and down to the section's bottom edge on phones,
+   the whole right half from the top edge to the bottom edge on desktop */
+.sp-local-band { position: relative; }
+.sp-local__media { margin: var(--space-4) calc(var(--gutter) * -1) calc(var(--band-y) * -1); }
+.sp-local__media .p-media { aspect-ratio: 4 / 3; border-radius: 0; }
 @media (min-width: 64rem) {
-  .sp-local { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-16); align-items: start; }
-  .sp-local__media { position: sticky; top: calc(var(--sh-bar) + var(--space-10)); }
-  .sp-local__media .p-media { aspect-ratio: 4 / 5; }
+  .sp-local { display: block; }
+  .sp-local__main { width: calc(50% - var(--space-10)); max-width: none; }
+  .sp-local__media { position: absolute; top: 0; bottom: 0; right: 0; left: calc(50% + var(--space-6)); margin: 0; }
+  .sp-local__media > .p-media { position: absolute; inset: 0; aspect-ratio: auto; height: 100%; }
 }
 
 @media (prefers-reduced-motion: reduce) {
