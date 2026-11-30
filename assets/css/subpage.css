@@ -32,7 +32,8 @@
 .sp-hero__body { display: flex; flex-direction: column; gap: var(--space-4); }
 .sp-hero__body p { color: var(--grey-600); max-width: 52ch; }
 .sp-hero__act { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4) var(--space-8); margin-top: var(--space-4); }
-@media (min-width: 64rem) { .sp-hero__row { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--space-16); } }
+.sp-hero__row { gap: var(--space-6); }
+.sp-hero__row > * { max-width: 46rem; }   /* one column: the lead, then the copy and actions beneath it */
 @media (max-width: 39.99rem) { .sp-hero__act .btn { width: 100%; } }
 
 /* process line: icon badges joined by a line that fills in orange, stage to stage */
@@ -92,7 +93,7 @@
    ========================================================================== */
 .sp-work__head { display: grid; gap: var(--space-5); margin-bottom: var(--space-12); }
 .sp-work__head p { color: var(--grey-600); }
-@media (min-width: 64rem) { .sp-work__head { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: var(--space-16); align-items: end; } }
+.sp-work__head { max-width: 46rem; }   /* title, then its description beneath */
 .sp-proj { display: grid; gap: var(--space-12) var(--space-8); }
 .sp-proj figure { display: flex; flex-direction: column; gap: var(--space-5); }
 .sp-proj .p-media { aspect-ratio: 4 / 3; }
@@ -117,7 +118,8 @@
 .sp-towns li { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 2.5rem; padding: 0 var(--space-4); background: var(--white); border: var(--hairline) solid var(--grey-200);
   font-family: var(--font-display); font-weight: 500; font-size: var(--text-sm); color: var(--brand-deep); }
 .sp-towns li::before { content: ""; width: .5rem; height: .5rem; background: var(--brass); flex: none; }
-@media (min-width: 64rem) { .sp-local { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--space-16); } .sp-local h2 { position: sticky; top: calc(var(--sh-bar) + var(--space-10)); } }
+.sp-local { gap: var(--space-8); }
+.sp-local > * { max-width: 46rem; }   /* title, then the copy beneath */
 
 @media (prefers-reduced-motion: reduce) {
   [data-anim="on"] .sp-steps > li > *, [data-anim="on"] .sp-steps > li::after, [data-anim="on"] .sp-pts__list > li::after, [data-anim="on"] .sp-badge path { opacity: 1 !important; transform: none !important; animation: none !important; transition: none !important; }
