@@ -31,9 +31,11 @@
 .sp-hero__lead { font-size: var(--text-lead); line-height: 1.55; color: var(--brand-deep); font-weight: 500; max-width: 40ch; }
 .sp-hero__body { display: flex; flex-direction: column; gap: var(--space-4); }
 .sp-hero__body p { color: var(--grey-600); max-width: 52ch; }
-.sp-hero__act { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4) var(--space-8); margin-top: var(--space-4); }
-.sp-hero__row { gap: var(--space-6); }
-.sp-hero__row > * { max-width: 46rem; }   /* one column: the lead, then the copy and actions beneath it */
+.sp-hero__act { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4) var(--space-8); }
+.sp-hero__row { gap: var(--space-8); }
+.sp-hero__text { display: flex; flex-direction: column; gap: var(--space-6); max-width: 46rem; }
+/* copy stacked on the left, actions on the right (bottom-aligned), like the home hero */
+@media (min-width: 64rem) { .sp-hero__row { grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-16); align-items: end; } .sp-hero__act { flex-wrap: nowrap; } }   /* one column: the lead, then the copy and actions beneath it */
 @media (max-width: 39.99rem) { .sp-hero__act .btn { width: 100%; } }
 
 /* process line: icon badges joined by a line that fills in orange, stage to stage */
