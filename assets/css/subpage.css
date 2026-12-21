@@ -12,6 +12,13 @@
 .sp-h2 { max-width: 24ch; }
 .sp-h2 .t-l, .sp-h2 .t-b { display: block; }
 
+/* a sentence kept on one line on desktop (no orphan word) */
+@media (min-width: 64rem) {
+  .sp-oneline { white-space: nowrap; max-width: none !important; }
+  .sp-head:has(.sp-oneline) { max-width: none; }
+  .sp-head:has(.sp-oneline) p:not(.sp-oneline) { max-width: 46rem; }
+}
+
 /* one-line variant on desktop: both parts sit on the same line */
 @media (min-width: 64rem) {
   .sp-h2--line, .sp-h2--line .p-h2i { max-width: none !important; }
