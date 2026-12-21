@@ -3,7 +3,7 @@
    (shared header, reveals and progress live in site.js)
    services explorer tabs · projects gallery · hero title fits two lines ·
    hero photo opens on scroll · section titles hold to two lines ·
-   services icons draw in · FAQ accordion · "View Our Services" glide
+   services icons draw in · "View Our Services" glide
    ========================================================================== */
 'use strict';
 
@@ -137,26 +137,6 @@
   if (ex) new IntersectionObserver(([e], o) => { if (e.isIntersecting) { const p = active(); if (p) play(p); o.disconnect(); } }, { threshold: .3 }).observe(ex);
 })();
 
-(() => {
-  /* FAQ dropdowns: smooth open/close, one open at a time */
-  const list = [...document.querySelectorAll('.p-ac__item')]; if (!list.length) return;
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const ease = 'cubic-bezier(.22,.61,.36,1)';
-  const toggle = (d, open) => {
-    const a = d.querySelector('.p-ac__a');
-    if (reduced) { d.open = open; return; }
-    if (open) { d.open = true; const hgt = a.scrollHeight;
-      a.animate([{ height: '0px', opacity: 0 }, { height: hgt + 'px', opacity: 1 }], { duration: 380, easing: ease }); }
-    else { const hgt = a.scrollHeight;
-      const an = a.animate([{ height: hgt + 'px', opacity: 1 }, { height: '0px', opacity: 0 }], { duration: 300, easing: ease });
-      an.onfinish = () => { d.open = false; }; }
-  };
-  list.forEach((d) => d.querySelector('summary').addEventListener('click', (e) => {
-    e.preventDefault(); const willOpen = !d.open;
-    if (willOpen) list.forEach((o) => { if (o !== d && o.open) toggle(o, false); });
-    toggle(d, willOpen);
-  }));
-})();
 
 (() => {
   /* "View Our Services": an eased glide (not a jump) down to the menu, then the tabs and first panel settle in */

@@ -3,6 +3,7 @@
    1. Entrance reveals for [data-reveal]
    2. Header: scrolled state, Services panel, mobile menu, current nav link
    3. Scroll progress line under the header + gentle parallax on [data-parallax]
+   4. FAQ dropdowns (.p-ac__item)
    Page-specific scripts stay inline on their own page.
    ========================================================================== */
 'use strict';
@@ -98,6 +99,27 @@
   addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }, { passive: true });
   addEventListener('resize', frame);
   frame();
+
+  /* ---------- 4. FAQ dropdowns: smooth open/close, one open at a time ---------- */
+  {
+    const list = [...document.querySelectorAll('.p-ac__item')];
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const ease = 'cubic-bezier(.22,.61,.36,1)';
+    const toggle = (d, open) => {
+      const a = d.querySelector('.p-ac__a');
+      if (reduced) { d.open = open; return; }
+      if (open) { d.open = true; const hgt = a.scrollHeight;
+        a.animate([{ height: '0px', opacity: 0 }, { height: hgt + 'px', opacity: 1 }], { duration: 380, easing: ease }); }
+      else { const hgt = a.scrollHeight;
+        const an = a.animate([{ height: hgt + 'px', opacity: 1 }, { height: '0px', opacity: 0 }], { duration: 300, easing: ease });
+        an.onfinish = () => { d.open = false; }; }
+    };
+    list.forEach((d) => d.querySelector('summary').addEventListener('click', (e) => {
+      e.preventDefault(); const willOpen = !d.open;
+      if (willOpen) list.forEach((o) => { if (o !== d && o.open) toggle(o, false); });
+      toggle(d, willOpen);
+    }));
+  }
 
   /* forms are not connected yet: keep them from reloading the page */
   document.querySelectorAll('form.y-form').forEach((f) => f.addEventListener('submit', (e) => e.preventDefault()));

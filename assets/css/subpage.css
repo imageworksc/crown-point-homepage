@@ -177,3 +177,40 @@
 .sp-proj figure:nth-child(2) { --reveal-delay: 120ms; }
 .p-why .img-waterfall { background-position: center 50%; }
 .sp-split .img-westchase { background-position: 35% 0; background-size: auto 116%; }
+
+/* ==========================================================================
+   Service page blocks (first used on Whole-Home Remodeling)
+   ========================================================================== */
+/* hero followed by a full-width photo */
+.sp-hero--media { padding-bottom: 0; }
+.sp-banner { margin-top: clamp(var(--space-12), 6vw, var(--space-20)); aspect-ratio: 3 / 2; border-radius: 0; }
+@media (min-width: 48rem) { .sp-banner { aspect-ratio: 21 / 9; } }
+.sp-banner .img-westchase { background-position: center 30%; }
+
+/* section head: title with its intro beneath */
+.sp-head { display: grid; gap: var(--space-5); max-width: 46rem; margin-bottom: var(--space-12); }
+.sp-head p { color: var(--grey-600); }
+
+/* title on the left, copy and action on the right */
+.sp-duo { display: grid; gap: var(--space-8); }
+.sp-duo__copy { display: flex; flex-direction: column; gap: var(--space-5); align-items: flex-start; }
+.sp-duo__copy p { color: var(--grey-600); }
+.sp-duo__copy .btn { margin-top: var(--space-3); }
+.band--dark .sp-duo__copy p { color: rgb(255 255 255 / .76); }
+@media (min-width: 64rem) { .sp-duo { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--space-16); align-items: start; } }
+
+/* a lone intro paragraph that leads the copy */
+.sp-duo__copy .sp-lead, .sp-split__copy .sp-split__close { font-size: var(--text-lead); line-height: 1.55; color: var(--brand-deep); font-weight: 500; }
+.band--dark .sp-duo__copy .sp-lead { color: var(--white); }
+
+/* three projects in a row */
+@media (min-width: 48rem) {
+  .sp-proj--three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .sp-proj--three figure:nth-child(2) { margin-top: 0; }
+}
+.sp-proj--three figure:nth-child(3) { --reveal-delay: 240ms; }
+
+/* process steps with a short description under each title */
+.sp-steps--text { margin-top: 0; }
+.sp-steps--text .sp-steps__d { font-size: 1rem; line-height: 1.6; max-width: 30ch; }
+@media (min-width: 48rem) { .sp-steps--text { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
