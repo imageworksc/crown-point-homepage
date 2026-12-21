@@ -12,6 +12,14 @@
 .sp-h2 { max-width: 24ch; }
 .sp-h2 .t-l, .sp-h2 .t-b { display: block; }
 
+/* one-line variant on desktop: both parts sit on the same line */
+@media (min-width: 64rem) {
+  .sp-h2--line, .sp-h2--line .p-h2i { max-width: none !important; }
+  .sp-h2--line .t-l, .sp-h2--line .t-b { display: inline; }
+  .sp-head:has(.sp-h2--line) { max-width: none; }
+  .sp-head:has(.sp-h2--line) p { max-width: 46rem; }
+}
+
 /* -------- logo-style icon badge: orange square, white line drawing -------- */
 .sp-badge { display: grid; place-items: center; flex: none; width: 3.5rem; height: 3.5rem; background: var(--brass); }
 .sp-badge svg { width: 1.875rem; height: 1.875rem; fill: none; stroke: var(--white); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
