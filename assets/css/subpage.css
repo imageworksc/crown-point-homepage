@@ -184,7 +184,7 @@
 /* hero followed by a full-width photo */
 .sp-hero--media { padding-bottom: 0; }
 .sp-banner { margin-top: clamp(var(--space-12), 6vw, var(--space-20)); aspect-ratio: 3 / 2; border-radius: 0; }
-@media (min-width: 48rem) { .sp-banner { aspect-ratio: 21 / 9; } }
+@media (min-width: 48rem) { .sp-banner { aspect-ratio: auto; height: min(calc(100vw * 9 / 21), 75vh); } }   /* wide panorama, never taller than three quarters of the screen */
 .sp-banner .img-westchase { background-position: center 30%; }
 
 /* section head: title with its intro beneath */

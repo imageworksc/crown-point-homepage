@@ -52,15 +52,11 @@ html { font-size: 100%; }
 
 /* 16px */
 
-/* Large screens: 16px up to 1920 → 18px at 2560 (4K at 150%, 5K at 200%).
+/* Large screens: 16px up to 1920 → 18px from 2560 up, then it holds, so 4K and
+   5K screens never get oversized type; the content column stays centred.
    clamp() never drops below the visitor's own default text size. */
 @media (min-width: 1920px) {
   html { font-size: clamp(100%, calc(0.3125vw + 0.625rem), 1.125rem); }
-}
-/* 4K and 5K at 100% scaling (3840 / 5120 CSS px): keep the proportions of the
-   2560 view, so the page reads the same physical size: 18px → 27px → 36px. */
-@media (min-width: 2561px) {
-  html { font-size: clamp(1.125rem, 0.703125vw, 2.25rem); }
 }
 
 :root {
@@ -1792,3 +1788,6 @@ body { line-height: 1.6; }
 /* small text links (phone numbers in a sentence, review names): a taller tap
    area for touch, with no change to the layout */
 .y-cta__call a, .fq2__more a, .rv__name { padding-block: .5rem; margin-block: -.5rem; }
+
+/* hero photo without the scroll effect (reduced motion): never taller than the screen */
+@media (min-width: 64rem) { .hz:not(.is-pin) .hz__photo { max-height: calc(100vh - var(--sh-bar)); } }
