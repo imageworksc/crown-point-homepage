@@ -4,6 +4,7 @@
    2. Header: scrolled state, Services panel, mobile menu, current nav link
    3. Scroll progress line under the header + gentle parallax on [data-parallax]
    4. FAQ dropdowns (.p-ac__item)
+   5. Process steps with descriptions keep equal line counts (.sp-steps--text)
    Page-specific scripts stay inline on their own page.
    ========================================================================== */
 'use strict';
@@ -120,6 +121,31 @@
       toggle(d, willOpen);
     }));
   }
+
+  /* ---------- 5. process steps with descriptions: every step ends on the same number of lines ---------- */
+  /* columns get widths in proportion to their text, then are nudged until the line counts match */
+  document.querySelectorAll('.sp-steps--text').forEach((list) => {
+    const items = [...list.children];
+    const wide = matchMedia('(min-width: 80rem)');
+    const lines = (el) => Math.round(el.getBoundingClientRect().height / parseFloat(getComputedStyle(el).lineHeight));
+    const count = (li) => [...li.querySelectorAll('.sp-steps__t, .sp-steps__d')].reduce((n, el) => n + lines(el), 0);
+    const balance = () => {
+      list.style.gridTemplateColumns = '';
+      if (!wide.matches) return;
+      const fr = items.map((li) => li.textContent.trim().length);
+      let best = null;
+      for (let i = 0; i < 60; i++) {
+        list.style.gridTemplateColumns = fr.map((f) => f.toFixed(2) + 'fr').join(' ');
+        const n = items.map(count), max = Math.max(...n), min = Math.min(...n);
+        if (!best || max - min < best.spread) best = { spread: max - min, cols: list.style.gridTemplateColumns };
+        if (max === min) break;
+        n.forEach((c, j) => { if (c === max) fr[j] *= 1.05; else if (c === min) fr[j] *= .97; });
+      }
+      list.style.gridTemplateColumns = best.cols;   /* keep the closest match if an exact one is not possible */
+    };
+    (document.fonts ? document.fonts.ready : Promise.resolve()).then(balance);
+    let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(balance, 120); });
+  });
 
   /* forms are not connected yet: keep them from reloading the page */
   document.querySelectorAll('form.y-form').forEach((f) => f.addEventListener('submit', (e) => e.preventDefault()));

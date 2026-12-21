@@ -221,5 +221,14 @@
 
 /* process steps with a short description under each title */
 .sp-steps--text { margin-top: 0; }
-.sp-steps--text .sp-steps__d { font-size: 1rem; line-height: 1.6; max-width: 30ch; }
-@media (min-width: 48rem) { .sp-steps--text { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.sp-steps--text .sp-steps__d { font-size: 1rem; line-height: 1.6; max-width: none; }
+/* phones and tablets: one step per row, icon beside the text */
+@media (max-width: 79.99rem) {
+  .sp-steps--text { grid-template-columns: minmax(0, 1fr) !important; gap: var(--space-8); max-width: 46rem; }
+  .sp-steps--text > li { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); column-gap: var(--space-6); row-gap: var(--space-2); padding-right: 0; }
+  .sp-steps--text > li > .sp-badge { grid-row: 1 / span 2; }
+  .sp-steps--text > li::before, .sp-steps--text > li::after { display: none; }
+  .sp-steps--text .sp-steps__t { align-self: end; }
+}
+/* wide screens: four columns, balanced by site.js so every step has the same number of lines */
+@media (min-width: 80rem) { .sp-steps--text { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
